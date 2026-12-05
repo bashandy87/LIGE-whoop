@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LIGE WHOOP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>LIGE WHOOP</title>
+<style>
+:root{--bg:#080b0a;--panel:#111715;--panel2:#17211d;--line:#26332d;--muted:#9aa9a1;--green:#69e0a4;--white:#f2f7f4;--yellow:#e5c66c;--blue:#8cb8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom));}
+.app{max-width:540px;margin:auto;padding:20px 17px 24px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 28px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:1.3px}.logo{width:38px;height:38px;border-radius:13px;background:#18372a;display:grid;place-items:center;color:var(--green);font-size:23px}.demo{font-size:10px;letter-spacing:1px;color:var(--yellow);border:1px solid #675a2b;border-radius:30px;padding:6px 9px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}.hello{font-size:28px;font-weight:750;margin:6px 0 4px}.date{color:var(--muted);font-size:12px;margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;min-height:140px}.tile .label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.big{font-size:34px;font-weight:750;letter-spacing:-1px;margin:13px 0 7px}.unit{font-size:12px;color:var(--muted);font-weight:500}.pill{font-size:10px;color:var(--green);background:#18372a;border-radius:20px;padding:5px 8px;display:inline-block}.yellow{color:var(--yellow)}.section{margin-top:25px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.sectionhead h2{font-size:16px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px}.metricrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel2);border-radius:13px;padding:13px}.metric small{color:var(--muted);font-size:11px}.metric strong{display:block;font-size:23px;margin-top:7px}.chart{height:120px;width:100%;display:block;margin-top:10px}.chart .axis{stroke:#34443b;stroke-width:1;stroke-dasharray:3 5}.chart .line{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart .area{fill:url(#fade)}.note{color:var(--muted);font-size:11px;line-height:1.5;margin-top:12px}.nav{position:fixed;bottom:0;left:0;right:0;background:#0d1210ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px;z-index:5}.nav button{background:transparent;border:0;color:var(--muted);font-size:10px;flex:1;padding:7px 2px;border-radius:12px}.nav button b{display:block;font-size:19px;margin-bottom:4px;font-weight:500}.nav button.active{background:#18372a;color:var(--green)}.view{display:none}.view.active{display:block}button,input{font:inherit}.primary{background:var(--green);color:#07110b;border:0;border-radius:12px;padding:13px 16px;font-weight:750;width:100%;margin-top:12px}.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;margin-top:8px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input{width:100%;background:#0a100d;border:1px solid var(--line);color:var(--white);padding:13px;border-radius:11px;outline:none}.field input:focus{border-color:var(--green)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.saved{font-size:12px;color:var(--green);margin-top:10px;min-height:16px}.empty{color:var(--muted);font-size:13px;line-height:1.5}.historyitem{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.historyitem:last-child{border:0}.bigscore{font-size:55px;font-weight:800;color:var(--green);margin:10px 0}.ring{width:145px;height:145px;border:9px solid #284d3a;border-top-color:var(--green);border-radius:50%;display:grid;place-items:center;margin:22px auto}.ring strong{font-size:38px}.muted{color:var(--muted)}.disclaimer{font-size:11px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="brand"><div class="logo">⌁</div><div>LIGE WHOOP</div></div><div class="demo" id="modeBadge">DEMO DATA</div></header>
+ <main>
+  <section class="view active" id="home">
+   <div class="eyebrow">YOUR DAY</div><div class="hello">Good day.</div><div class="date" id="today"></div>
+   <div class="grid">
+    <div class="tile"><div class="label">Recovery</div><div class="big" id="recovery">82<span class="unit">%</span></div><span class="pill">DEMO SCORE</span></div>
+    <div class="tile"><div class="label">Strain</div><div class="big" id="strain">12.4</div><span class="pill">DEMO SCORE</span></div>
+   </div>
+   <div class="section"><div class="sectionhead"><h2>Today's metrics</h2><span>Latest entries</span></div>
+    <div class="metricrow">
+     <div class="metric"><small>♥ Heart rate</small><strong id="hr">64 <span class="unit">BPM</span></strong></div>
+     <div class="metric"><small>↗ HRV</small><strong id="hrv">58 <span class="unit">ms</span></strong></div>
+     <div class="metric"><small>Resting HR</small><strong id="rhr">61 <span class="unit">BPM</span></strong></div>
+     <div class="metric"><small>Sleep</small><strong id="sleep">8h 12m</strong></div>
+    </div>
+   </div>
+   <div class="section"><div class="sectionhead"><h2>Heart-rate trend</h2><span>Sample day</span></div><div class="panel">
+    <div style="font-size:27px;font-weight:750" id="chartLatest">64 <span class="unit">BPM</span></div>
+    <svg class="chart" viewBox="0 0 320 120" preserveAspectRatio="none" aria-label="Illustrative heart rate chart"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#69e0a4" stop-opacity=".28"/><stop offset="1" stop-color="#69e0a4" stop-opacity="0"/></linearGradient></defs><path class="axis" d="M0 20H320M0 60H320M0 100H320"/><path class="area" d="M0 75 L45 57 L90 68 L135 24 L180 82 L225 59 L270 72 L320 78 L320 120 L0 120Z"/><path class="line" d="M0 75 L45 57 L90 68 L135 24 L180 82 L225 59 L270 72 L320 78"/></svg>
+    <div class="note">Illustrative chart until you enter your own readings.</div>
+   </div></div>
+   <div class="section"><div class="sectionhead"><h2>Sleep overview</h2><span>Example</span></div><div class="panel"><div style="font-size:28px;font-weight:750">8h 12m</div><div style="display:flex;height:10px;border-radius:20px;overflow:hidden;margin:14px 0;gap:3px"><div style="background:#6477db;flex:2"></div><div style="background:#49a99a;flex:4"></div><div style="background:#a282df;flex:2.2"></div></div><div class="note">Deep 2h · Light 4h · REM 2h 12m</div></div></div>
+  </section>
+  <section class="view" id="recoveryView">
+   <div class="eyebrow">READINESS</div><div class="hello">Recovery</div><div class="date">A personal trend view, not a medical assessment.</div>
+   <div class="panel" style="text-align:center"><div class="ring"><strong id="recoveryLarge">82%</strong></div><div class="pill">SAMPLE SCORE</div><p class="note">This demo score is fictional. A meaningful recovery estimate needs consistent personal baseline data and a validated method.</p></div>
+   <div class="section"><div class="sectionhead"><h2>Recovery inputs</h2></div><div class="metricrow"><div class="metric"><small>HRV</small><strong id="hrv2">58 ms</strong></div><div class="metric"><small>Resting HR</small><strong id="rhr2">61 BPM</strong></div></div></div>
+  </section>
+  <section class="view" id="strainView">
+   <div class="eyebrow">MOVEMENT</div><div class="hello">Activity</div><div class="date">Log activity and review your daily movement.</div>
+   <div class="grid"><div class="tile"><div class="label">Strain</div><div class="big" id="strainLarge">12.4</div><span class="pill">DEMO</span></div><div class="tile"><div class="label">Steps</div><div class="big" id="steps">7,420</div><span class="pill">DEMO</span></div></div>
+   <div class="section panel"><div class="sectionhead"><h2>Activity note</h2></div><p class="note">Enter step totals or activity notes in the Log tab. The app does not currently read your watch automatically.</p></div>
+  </section>
+  <section class="view" id="sleepView">
+   <div class="eyebrow">REST</div><div class="hello">Sleep</div><div class="date">Record sleep duration and stages when available.</div>
+   <div class="panel"><div class="label">Sleep duration</div><div class="big" id="sleepLarge">8h 12m</div><div class="note">Demo value. Add your real sleep duration in Log.</div></div>
+   <div class="section metricrow"><div class="metric"><small>Deep sleep</small><strong>2h</strong></div><div class="metric"><small>REM sleep</small><strong>2h 12m</strong></div></div>
+  </section>
+  <section class="view" id="logView">
+   <div class="eyebrow">YOUR DATA</div><div class="hello">Log readings</div><div class="date">Enter values from QWatch Pro. Your entries stay on this device.</div>
+   <div class="panel">
+    <div class="formgrid">
+     <div class="field"><label for="inHr">Heart rate (BPM)</label><input id="inHr" type="number" min="30" max="220" placeholder="e.g. 64"></div>
+     <div class="field"><label for="inHrv">HRV (ms)</label><input id="inHrv" type="number" min="1" max="300" placeholder="e.g. 58"></div>
+     <div class="field"><label for="inRhr">Resting HR (BPM)</label><input id="inRhr" type="number" min="30" max="220" placeholder="e.g. 61"></div>
+     <div class="field"><label for="inSteps">Steps</label><input id="inSteps" type="number" min="0" max="100000" placeholder="e.g. 7420"></div>
+     <div class="field"><label for="inSleep">Sleep (hours)</label><input id="inSleep" type="number" min="0" max="24" step=".1" placeholder="e.g. 8.2"></div>
+     <div class="field"><label for="inStrain">Activity score (optional)</label><input id="inStrain" type="number" min="0" max="21" step=".1" placeholder="e.g. 12.4"></div>
+    </div>
+    <button class="primary" id="saveBtn">Save today's readings</button><div class="saved" id="saveMsg"></div>
+   </div>
+   <div class="section"><div class="sectionhead"><h2>Recent saved entries</h2><span id="entryCount">0 entries</span></div><div class="panel" id="history"><div class="empty">No personal readings saved yet.</div></div></div>
+   <button class="secondary" id="resetBtn">Clear saved readings</button>
+  </section>
+ </main>
+</div>
+<nav class="nav">
+ <button class="active" data-view="home"><b>⌂</b>Home</button>
+ <button data-view="recoveryView"><b>◉</b>Recovery</button>
+ <button data-view="strainView"><b>⌁</b>Activity</button>
+ <button data-view="sleepView"><b>☾</b>Sleep</button>
+ <button data-view="logView"><b>＋</b>Log</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date();$('today').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+function getEntries(){try{return JSON.parse(localStorage.getItem('ligeEntries')||'[]')}catch(e){return []}}
+function latest(){const e=getEntries();return e[0]||null}
+function showData(){
+ const e=latest();
+ if(!e){$('modeBadge').textContent='DEMO DATA';return}
+ $('modeBadge').textContent='YOUR ENTRIES';
+ const set=(id,val,unit='')=>{if(val!==''&&val!=null)$(id).innerHTML=String(val)+(unit?` <span class="unit">${unit}</span>`:'')};
+ set('hr',e.hr,'BPM');set('hrv',e.hrv,'ms');set('rhr',e.rhr,'BPM');set('steps',e.steps);set('strain',e.strain);set('strainLarge',e.strain);
+ if(e.sleep){let h=Math.floor(e.sleep),m=Math.round((e.sleep-h)*60);set('sleep',`${h}h ${m}m`);set('sleepLarge',`${h}h ${m}m`)}
+ set('hrv2',e.hrv,'ms');set('rhr2',e.rhr,'BPM');set('chartLatest',e.hr,'BPM');
+}
+function renderHistory(){const e=getEntries();$('entryCount').textContent=e.length+' entr'+(e.length===1?'y':'ies');$('history').innerHTML=e.length?e.slice(0,8).map(x=>`<div class="historyitem"><span>${new Date(x.date).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span><span>${x.hr?x.hr+' BPM':''} ${x.hrv?' · '+x.hrv+' ms':''}</span></div>`).join(''):'<div class="empty">No personal readings saved yet.</div>'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.view).classList.add('active')}));
+$('saveBtn').addEventListener('click',()=>{
+ const fields={hr:'inHr',hrv:'inHrv',rhr:'inRhr',steps:'inSteps',sleep:'inSleep',strain:'inStrain'};
+ const entry={date:new Date().toISOString()};let count=0;
+ for(const [k,id] of Object.entries(fields)){const v=$(id).value;if(v!==''){entry[k]=Number(v);count++}}
+ if(!count){$('saveMsg').textContent='Enter at least one reading first.';return}
+ const e=getEntries();e.unshift(entry);localStorage.setItem('ligeEntries',JSON.stringify(e.slice(0,100)));$('saveMsg').textContent='Saved on this device.';Object.values(fields).forEach(id=>$(id).value='');showData();renderHistory();
+});
+$('resetBtn').addEventListener('click',()=>{if(confirm('Clear all readings saved in this app on this device?')){localStorage.removeItem('ligeEntries');showData();renderHistory();$('saveMsg').textContent='Saved readings cleared.'}});
+showData();renderHistory();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
